@@ -1,4 +1,4 @@
-"""Rows of SI Tables S17 (16 cells, both realisations) and S18 (charge models) as LaTeX (run from repository root)."""
+"""Rows of SI Tables S15 (16 cells, both realisations) and S16 (charge models) as LaTeX (run from repository root)."""
 import pandas as pd, numpy as np
 from scipy import stats
 o=pd.read_csv('data/raw_results.csv')

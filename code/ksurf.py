@@ -1,5 +1,5 @@
 """Surface partition coefficient K_surf = int [exp(-W/kT) - 1] dz from each PFOA PMF (data/pmf/*_prof.xvg),
-and particle-water K_d = K_surf * a_s for smooth spheres a_s = 6/(rho d). Values quoted in SI Table S16.
+and particle-water K_d = K_surf * a_s for smooth spheres a_s = 6/(rho d). Values quoted in Table 1.
 Usage: python code/ksurf.py data/pmf"""
 import sys, numpy as np
 d0 = sys.argv[1] if len(sys.argv) > 1 else "data/pmf"; kT = 2.494  # kJ/mol at 300 K

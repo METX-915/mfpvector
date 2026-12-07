@@ -1,4 +1,4 @@
-"""Fig S1: PMF profiles (v2, 2026-10-20).
+"""Fig 4 (Fig S1 before the December 2026 revision): PMF profiles (v2, 2026-10-20).
 Usage: make_figS1.py figdir POLY=prof.xvg[:bs.xvg[:zlo:zhi]] ...   (order PTFE PVDF ECTFE PE)
 prof.xvg = gmx wham -o profile; bs.xvg = gmx wham -bsres (z, mean, sd) for the +/-1 sigma band;
 zlo:zhi = valid range after excluding sparse edge bins (report_pmf.py). Profiles are shifted so the

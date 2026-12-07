@@ -1,4 +1,4 @@
-# Second slab realisation of the screen (SI Section S11, Table S17)
+# Second slab realisation of the screen (SI Section S11, Table S15)
 
 All sixteen cells of the interaction-energy screen repeated on a second, independently built slab per polymer, 5 replicates x 6 ns each,
 with the protocol of code/batch_run.py (identical .mdp settings, gen-seed = 1000*seed + 7, CPU -rerun with energygrps POL PFA,

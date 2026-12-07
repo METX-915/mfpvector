@@ -7,7 +7,9 @@ Data and analysis code for the manuscript
 > Submitted to *Journal of Hazardous Materials* (2026-10)
 
 Canonical URL: <https://github.com/METX-915/mfpvector>. Archived at Zenodo — concept DOI (all versions)
-[10.5281/zenodo.23838772](https://doi.org/10.5281/zenodo.23838772); v1.0.0 = 10.5281/zenodo.23838773 (2026-10-31), v1.0.1 = see Zenodo.
+[10.5281/zenodo.23838772](https://doi.org/10.5281/zenodo.23838772); v1.0.0 = 10.5281/zenodo.23838773 (2026-10-31), v1.0.1 = 10.5281/zenodo.24161027 (2026-11-12), v1.0.2 = see Zenodo.
+
+Figure, table and section numbers below follow the revised manuscript (December 2026).
 
 ## What the repository supports
 
@@ -21,7 +23,7 @@ Canonical URL: <https://github.com/METX-915/mfpvector>. Archived at Zenodo — c
 3. **Fluorine mass-balance bound** — Monte Carlo scenario (2 × 10⁵ draws, seed 20260710) placing MFP-derived sediment
    fluorine against a measured EOF reference, with Spearman sensitivity (`code/rq1_massbalance.py`).
 4. **Evidence-tier prioritization** — normalized adsorption × ordinal PPARα docking tier (`data/tier.json`,
-   `data/rq3_docking.json`); Supplementary Fig. S2.
+   `data/rq3_docking.json`); Supplementary Fig. S1.
 
 ## Layout
 
@@ -32,9 +34,10 @@ code/
                           make_structures.py, build_one.py, polymers/*.pdb, pfas/*.pdb
   emit_md_inputs.py       re-emits every .mdp / packmol input from batch_run.py
   analyze_screen.py       screen statistics -> experiment_summary.json, results_table.csv
-  make_fig1.py, make_fig2.py, make_fig4.py (Fig 3, mass balance), make_fig3.py (SI Fig S2, tier), make_ga.py,
-                          make_figS1.py, make_numbers_tex.py, make_si_tables.py
-  sasa.py, ksurf.py       surface composition of the slabs (SI Table S16); surface partition coefficients from the PMFs
+  make_fig1.py, make_fig2.py, make_fig_charge.py (Fig 3, charge models), make_figS1.py (Fig 4, PMF profiles),
+                          make_fig4.py (Fig 5, mass balance), make_fig3.py (SI Fig S1, tier), make_ga.py,
+                          make_numbers_tex.py, make_si_tables.py
+  sasa.py, ksurf.py       surface composition of the slabs (Table 1); surface partition coefficients from the PMFs
   run_realization2.py, realization2_setAB/, realization2_setCD/   second slab realisation drivers (SI Section S11)
   charge_model/           alternative charges (RDKit) and -rerun re-evaluation; SI Section S12 statistics and tables
   pmf_from_report.py      parses report_pmf.py output -> pmf summary json
@@ -67,12 +70,12 @@ data/
 pip install -r requirements.txt
 python code/rq1_massbalance.py                                   # mass-balance bound
 python code/analyze_screen.py data/raw_results.csv out           # screen statistics
-python code/make_fig3.py out out/fig                             # evidence tier (tier.json) + SI Fig S2
-python code/make_fig4.py                                         # Fig 3 (mass balance)
+python code/make_fig3.py out out/fig                             # evidence tier (tier.json) + SI Fig S1
+python code/make_fig4.py                                         # Fig 5 (mass balance)
 python code/make_fig2.py out data/raw_results.csv out/fig data/pmf/pmf_summary.json   # Fig 2
 python code/make_figS1.py out/fig PTFE=data/pmf/PTFE_prof.xvg:data/pmf/PTFE_bs.xvg:1.147:3.674 \
     PVDF=data/pmf/PVDF_prof.xvg:data/pmf/PVDF_bs.xvg:1.512:3.642 ECTFE=data/pmf/ECTFE_prof.xvg:data/pmf/ECTFE_bs.xvg:1.653:3.966 \
-    PE=data/pmf/PE_prof.xvg:data/pmf/PE_bs.xvg:1.408:3.677                                   # Fig S1
+    PE=data/pmf/PE_prof.xvg:data/pmf/PE_bs.xvg:1.408:3.677                                   # Fig 4 (PMF profiles)
 python code/make_numbers_tex.py out data/pmf/pmf_summary.json    # numbers.tex macros
 python code/make_si_tables.py out data/raw_results.csv data/pmf/pmf_summary.json
 python code/emit_md_inputs.py                                     # .mdp / packmol inputs of the production runs
